@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d0b">
+  <title>FF Battle Arena | Free Fire Tournaments</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">FF</span><span> BATTLE <b>ARENA</b></span></a>
+    <nav>
+      <a href="#tournaments">Tournaments</a><a href="#how">How it works</a><a href="#leaderboard">Leaderboard</a>
+    </nav>
+    <button class="btn btn-outline" id="loginBtn">Player Login</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> THE ARENA IS OPEN</div>
+        <h1>PLAY HARD.<br><em>WIN BIG.</em></h1>
+        <p>Join competitive Free Fire rooms, team up with your squad and prove you belong at the top.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#tournaments">Explore tournaments ↗</a><a class="text-link" href="#how">How to play →</a></div>
+        <div class="hero-stats"><div><strong>24/7</strong><small>Community</small></div><div><strong>SOLO · DUO · SQUAD</strong><small>Game modes</small></div><div><strong>FAIR PLAY</strong><small>Verified results</small></div></div>
+      </div>
+      <div class="hero-art"><div class="art-glow"></div><div class="crosshair">✦</div><div class="art-card"><span>FFBA / SEASON 01</span><b>ENTER<br>THE<br>ARENA</b><small>YOUR NEXT MATCH STARTS HERE</small></div><div class="art-tag">BATTLE<br><b>READY</b></div></div>
+    </section>
+
+    <section class="section" id="tournaments">
+      <div class="section-head"><div><div class="eyebrow">FIND YOUR MATCH</div><h2>Upcoming <em>tournaments</em></h2></div><span class="demo-pill">DEMO DATA</span></div>
+      <div class="filters"><button class="filter active" data-mode="All">All modes</button><button class="filter" data-mode="Solo">Solo</button><button class="filter" data-mode="Duo">Duo</button><button class="filter" data-mode="Squad">Squad</button></div>
+      <div class="tournament-grid" id="tournamentGrid"></div>
+    </section>
+
+    <section class="how section" id="how">
+      <div class="eyebrow">SIMPLE. CLEAR. COMPETITIVE.</div><h2>How to <em>enter</em></h2>
+      <div class="steps"><article><span>01</span><h3>Create your account</h3><p>Register with your player details and keep your profile up to date.</p></article><article><span>02</span><h3>Choose a tournament</h3><p>Check the mode, schedule, entry details and available slots.</p></article><article><span>03</span><h3>Play & verify</h3><p>Join the room when details are released. Results are checked before rewards.</p></article></div>
+    </section>
+
+    <section class="section leaderboard" id="leaderboard"><div class="section-head"><div><div class="eyebrow">THE TOP PLAYERS</div><h2>Leaderboard</h2></div><span class="demo-pill">SAMPLE</span></div>
+      <div class="leader-row"><span>#01</span><b>VENOM々YT</b><span>245 pts</span></div><div class="leader-row"><span>#02</span><b>亗 SHADOW</b><span>218 pts</span></div><div class="leader-row"><span>#03</span><b>亗 RUSHER</b><span>196 pts</span></div>
+    </section>
+    <section class="cta"><div><div class="eyebrow">YOUR SQUAD IS WAITING</div><h2>Ready to enter<br><em>the arena?</em></h2></div><a class="btn btn-primary" href="#tournaments">Find a tournament ↗</a></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">FF</span><span> BATTLE <b>ARENA</b></span></a><p>Community tournament platform. Not affiliated with Garena or Free Fire.</p><span>© 2026 FF Battle Arena</span></footer>
+
+  <dialog id="loginDialog">
+    <button class="close" id="closeDialog" aria-label="Close">×</button><div class="eyebrow">PLAYER ACCESS</div><h2>Welcome to <em>the arena</em></h2>
+    <p class="muted">This is a visual starter. Account login will be enabled after Firebase setup.</p>
+    <label>Player name<input placeholder="Enter your player name" id="playerName"></label>
+    <label>Email<input type="email" placeholder="you@example.com" id="playerEmail"></label>
+    <button class="btn btn-primary full" id="demoLogin">Continue in demo</button>
+    <p class="tiny">Demo only — no account or payment is created.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
