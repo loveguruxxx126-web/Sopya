@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF Battle Arena | Admin Panel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#090909;color:white}
+header{background:#171717;padding:18px;border-bottom:2px solid #e50920}
+header h2{color:#ff263d}
+header p{color:#aaa;font-size:12px;margin-top:5px}
+.container{display:flex;min-height:90vh}
+nav{width:210px;background:#151515;padding:15px}
+nav button{width:100%;padding:13px;margin:5px 0;background:#222;color:white;border:0;border-radius:7px;text-align:left;font-size:14px}
+nav button:focus,nav button:hover{background:#d20b25}
+main{padding:20px;flex:1;min-width:0}
+h2{margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#191919;border:1px solid #333;border-radius:10px;padding:18px}
+.card small{color:#aaa}
+.card h2{color:#ff3048;margin:10px 0 0}
+.panel{display:none;background:#191919;padding:18px;border-radius:10px;margin-top:15px}
+.panel.active{display:block}
+input,select{width:100%;padding:12px;margin:8px 0 14px;background:#292929;color:white;border:1px solid #444;border-radius:6px}
+.action{background:#e50920;color:white;padding:12px 16px;border:0;border-radius:6px;margin:5px 4px 5px 0}
+.note{color:#bbb;font-size:13px;line-height:1.6;margin-top:12px}
+@media(max-width:600px){
+.container{display:block}
+nav{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+nav button{margin:0;font-size:12px}
+main{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+<h2>🔥 FF BATTLE ARENA</h2>
+<p>ADMIN CONTROL CENTER</p>
+</header>
+<div class="container">
+<nav>
+<button onclick="show('dashboard')">🏠 Dashboard</button>
+<button onclick="show('tournaments')">🏆 Tournaments</button>
+<button onclick="show('players')">👥 Players</button>
+<button onclick="show('payments')">💳 Payments</button>
+<button onclick="show('room')">🔐 Room Control</button>
+<button onclick="show('results')">🥇 Results</button>
+<button onclick="show('settings')">⚙️ Settings</button>
+</nav>
+<main>
+<section id="dashboard" class="panel active">
+<h2>Dashboard</h2>
+<div class="cards">
+<div class="card"><small>Total Players</small><h2>0</h2></div>
+<div class="card"><small>Tournaments</small><h2>0</h2></div>
+<div class="card"><small>Pending Payments</small><h2>0</h2></div>
+<div class="card"><small>Winners</small><h2>0</h2></div>
+</div>
+<p class="note">Welcome to your FF Battle Arena Admin Panel.</p>
+</section>
+
+<section id="tournaments" class="panel">
+<h2>Tournament Control</h2>
+<label>Tournament Name</label>
+<input placeholder="Bermuda Solo">
+<label>Mode</label>
+<select><option>Solo</option><option>Duo</option><option>Squad</option></select>
+<label>Entry Fee (₹)</label>
+<select><option>10</option><option>50</option><option>100</option></select>
+<label>Map</label>
+<select><option>Bermuda</option></select>
+<button class="action" onclick="alert('Firebase connection is needed to save tournaments.')">Create Tournament</button>
+<p class="note">Tournament creation will be activated after database connection.</p>
+</section>
+
+<section id="players" class="panel">
+<h2>Player Management</h2>
+<p class="note">Player list, player IDs, team details, approvals and blocking controls will appear here after database connection.</p>
+</section>
+
+<section id="payments" class="panel">
+<h2>Payment Verification</h2>
+<p class="note">Payment screenshots, transaction IDs, approve/reject and refund status will appear here after secure payment integration.</p>
+</section>
+
+<section id="room" class="panel">
+<h2>Room Control</h2>
+<label>Room ID</label>
+<input placeholder="Enter Room ID">
+<label>Room Password</label>
+<input placeholder="Enter Room Password">
+<button class="action" onclick="alert('Secure database connection is needed to publish room details.')">Save Room Details</button>
+<p class="note">Room details must only be visible to approved participants.</p>
+</section>
+
+<section id="results" class="panel">
+<h2>Results & Winners</h2>
+<label>Winner Player ID</label>
+<input placeholder="Player ID">
+<label>Position</label>
+<select><option>1st</option><option>2nd</option><option>3rd</option></select>
+<button class="action" onclick="alert('Database connection is needed to publish results.')">Publish Result</button>
+</section>
+
+<section id="settings" class="panel">
+<h2>Website Settings</h2>
+<label>Announcement</label>
+<input placeholder="Enter announcement">
+<label>Instagram URL</label>
+<input placeholder="https://instagram.com/">
+<label>YouTube URL</label>
+<input placeholder="https://youtube.com/">
+<button class="action" onclick="alert('Database connection is needed to save settings.')">Save Settings</button>
+</section>
+</main>
+</div>
+<script>
+function show(id){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
