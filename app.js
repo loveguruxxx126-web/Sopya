@@ -1,19 +1,13 @@
-const tournaments = [
-  {id:1,mode:"Solo",name:"Solo Survival Cup",date:"Schedule to be announced",fee:"₹0",prize:"₹0",slots:"0 / 48",note:"Practice event"},
-  {id:2,mode:"Duo",name:"Duo Clash",date:"Schedule to be announced",fee:"₹0",prize:"₹0",slots:"0 / 24",note:"Practice event"},
-  {id:3,mode:"Squad",name:"Squad Championship",date:"Schedule to be announced",fee:"₹0",prize:"₹0",slots:"0 / 12",note:"Practice event"}
+const events = [
+ {id:1,mode:'Solo',title:'RED ZONE SOLO CLASH',date:'Today · 8:30 PM',fee:'Demo ₹0',prize:'Sample ₹0',slots:'48 / 100',status:'REGISTRATION PREVIEW'},
+ {id:2,mode:'Duo',title:'DUO DOMINATION',date:'Tomorrow · 7:00 PM',fee:'Demo ₹0',prize:'Sample ₹0',slots:'22 / 50',status:'UPCOMING'},
+ {id:3,mode:'Squad',title:'SQUAD WAR: NIGHTFALL',date:'Sat · 9:00 PM',fee:'Demo ₹0',prize:'Sample ₹0',slots:'12 / 25',status:'UPCOMING'}
 ];
-const grid=document.getElementById("tournamentGrid");
-function render(mode="All"){
-  const list=tournaments.filter(t=>mode==="All"||t.mode===mode);
-  grid.innerHTML=list.map(t=>`<article class="tour-card"><div class="tour-top"><span class="mode">${t.mode.toUpperCase()} MODE</span><span class="status">DEMO</span></div><h3>${t.name}</h3><p>${t.date} · ${t.note}</p><div class="tour-meta"><div><small>ENTRY FEE</small><b>${t.fee}</b></div><div><small>PRIZE POOL</small><b>${t.prize}</b></div><div><small>AVAILABLE SLOTS</small><b>${t.slots}</b></div><div><small>FORMAT</small><b>${t.mode}</b></div></div><button class="btn btn-outline" data-join="${t.id}">View details ↗</button></article>`).join("");
-}
+const grid=document.getElementById('tournamentGrid');
+function render(mode='All') { const shown=events.filter(e=>mode==='All'||e.mode===mode); grid.innerHTML=shown.map(e=>`<article class="tournament-card"><div class="card-top"><span class="mode">${e.mode.toUpperCase()}</span><span class="status">● ${e.status}</span></div><h3>${e.title}</h3><div class="card-details"><div>EVENT TIME<b>${e.date}</b></div><div>AVAILABLE SLOTS<b>${e.slots}</b></div><div>ENTRY<b>${e.fee}</b></div><div>PRIZE POOL<b>${e.prize}</b></div></div><div class="card-bottom"><small>Preview event · No payment</small><button data-event="${e.id}">View Event ↗</button></div></article>`).join('')||'<p class="muted">No events in this category yet.</p>'; }
 render();
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");render(b.dataset.mode)}));
-const dialog=document.getElementById("loginDialog");
-document.getElementById("loginBtn").onclick=()=>dialog.showModal();
-document.getElementById("closeDialog").onclick=()=>dialog.close();
-document.getElementById("demoLogin").onclick=()=>{showToast("Demo only. Firebase login is not connected yet.");dialog.close()};
-document.addEventListener("click",e=>{if(e.target.matches("[data-join]"))showToast("Tournament details will be enabled after backend setup.")});
-document.getElementById("menuBtn").onclick=()=>document.querySelector(".topbar nav").classList.toggle("open");
-function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render(btn.dataset.mode)}));
+const dialog=document.getElementById('loginDialog');document.getElementById('loginBtn').addEventListener('click',()=>dialog.showModal());document.getElementById('signupBtn').addEventListener('click',()=>dialog.showModal());document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
+let toastTimer;function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+document.getElementById('demoContinue').addEventListener('click',()=>{toast('Demo preview only. Firebase login is not connected.');dialog.close()});grid.addEventListener('click',e=>{const btn=e.target.closest('[data-event]');if(btn)toast('Event details are a demo. Real registration is not enabled yet.')});
+const menu=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
